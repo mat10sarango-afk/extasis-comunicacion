@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉXTASIS DE LA COMUNICACIÓN</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- MATRIX -->
+    <canvas id="matrix"></canvas>
+
+    <!-- RUIDO -->
+    <div id="noise"></div>
+
+    <!-- FLASH -->
+    <div id="flash"></div>
+
+    <!-- CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- VIDEO FONDO -->
+    <video autoplay muted loop id="background-video">
+
+        <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+
+    </video>
+
+    <!-- INTRO -->
+
+    <section id="intro">
+
+        <h1 class="glitch" data-text="ÉXTASIS">
+            ÉXTASIS de la COMUNICACIÓN
+        </h1>
+
+        <p class="subtitle">
+            Bienvenido al exceso de información.
+        </p>
+
+        <button id="enterBtn">
+            ENTRAR
+        </button>
+
+    </section>
+
+    <!-- MENÚ -->
+
+    <section id="menu" class="hidden">
+
+        <h2>SELECCIONA UNA EXPERIENCIA</h2>
+
+        <div class="options">
+
+            <div class="card"
+            onclick="openExperience('surveillance')">
+
+                <h3>VIGILANCIA</h3>
+
+                <p>
+                    El sistema te observa.
+                </p>
+
+            </div>
+
+            <div class="card"
+            onclick="openExperience('hyperreality')">
+
+                <h3>HIPERREALIDAD</h3>
+
+                <p>
+                    Lo falso ya es real.
+                </p>
+
+            </div>
+
+            <div class="card"
+            onclick="openExperience('identity')">
+
+                <h3>IDENTIDAD</h3>
+
+                <p>
+                    Tú eres datos.
+                </p>
+
+            </div>
+
+            <div class="card"
+            onclick="openExperience('escape')">
+
+                <h3>ESCAPAR</h3>
+
+                <p>
+                    No podrás salir.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALERÍA -->
+
+    <div id="hyper-gallery">
+
+        <img class="hyper-img rotate"
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Jean_Baudrillard_2004.jpg">
+
+        <img class="hyper-img glitch-img"
+        src="https://media.tenor.com/LrM7f0x6G6UAAAAC/matrix-code.gif">
+
+        <img class="hyper-img pulse-img"
+        src="https://media.tenor.com/KtU4lq6w0hQAAAAC/eye-glitch.gif">
+
+        <img class="hyper-img"
+        src="https://media.tenor.com/XM9H9P0J4vAAAAAC/weird-rabbit.gif">
+
+        <img class="hyper-img pulse-img"
+        src="https://media.tenor.com/6vK6S6J8wSAAAAAC/ai-artificial-intelligence.gif">
+
+        <img class="hyper-img"
+        src="https://media.tenor.com/_BiwWBWhYucAAAAC/cyberpunk-glitch.gif">
+
+    </div>
+
+    <!-- CÁMARA -->
+
+    <div id="camera-feed">
+
+        <div class="live-dot"></div>
+
+        <span>
+            LIVE FEED
+        </span>
+
+        <video autoplay muted loop>
+
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4"
+            type="video/mp4">
+
+        </video>
+
+    </div>
+
+    <!-- MENSAJES -->
+
+    <div id="messages"></div>
+
+    <!-- FINAL -->
+
+    <div id="owned-screen">
+
+        <div class="owned-bg"></div>
+
+        <div class="owned-content">
+
+            <h1 class="owned-title">
+                ERES NUESTRO
+            </h1>
+
+            <p class="owned-subtitle">
+                La simulación ha terminado.
+            </p>
+
+            <p class="owned-text">
+
+                Tu atención fue absorbida.<br>
+                Tu identidad fue digitalizada.<br><br>
+
+                Ya no existe una salida.<br>
+                Ya no existe un afuera.<br><br>
+
+                El sistema aprendió de ti.
+
+            </p>
+
+        </div>
+
+    </div>
+
+<script>
+
+/* VARIABLES */
+
+const enterBtn =
+document.getElementById("enterBtn");
+
+const intro =
+document.getElementById("intro");
+
+const menu =
+document.getElementById("menu");
+
+const messages =
+document.getElementById("messages");
+
+let saturationLevel = 0;
+
+/* CURSOR */
+
+const cursor =
+document.getElementById("cursor");
+
+document.addEventListener("mousemove", e => {
+
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+});
+
+/* ENTRAR */
+
+enterBtn.addEventListener("click", () => {
+
+    intro.classList.add("fade-out");
+
+    setTimeout(() => {
+
+        intro.style.display = "none";
+
+        menu.classList.remove("hidden");
+
+    }, 1000);
+
+    randomMessages();
+
+});
+
+/* EXPERIENCIAS */
+
+function openExperience(type){
+
+    saturationLevel++;
+
+    createPopup();
+
+    if(type === "surveillance"){
+
+        createMessage(
+        "ESTAMOS OBSERVANDO TU COMPORTAMIENTO");
+
+        createMessage(
+        "TU ATENCIÓN TIENE VALOR");
+
+    }
+
+    if(type === "hyperreality"){
+
+        createMessage(
+        "LA SIMULACIÓN REEMPLAZÓ LA REALIDAD");
+
+        createMessage(
+        "LO AUTÉNTICO YA NO EXISTE");
+
+        spawnExtraImages();
+
+    }
+
+    if(type === "identity"){
+
+        createMessage(
+        "TU IDENTIDAD ES UN ALGORITMO");
+
+        createMessage(
+        "TÚ TAMBIÉN ERES PRODUCTO");
+
+    }
+
+    if(type === "escape"){
+
+        createMessage(
+        "NO EXISTE UN BOTÓN DE SALIDA");
+
+        createMessage(
+        "NO PUEDES ESCAPAR");
+
+        document.body.classList.add("shake");
+
+    }
+
+    if(saturationLevel > 4){
+
+        document.body.style.filter =
+        "contrast(1.5) saturate(2)";
+
+    }
+
+    if(saturationLevel > 7){
+
+        massiveChaos();
+
+    }
+
+    if(saturationLevel > 11){
+
+        showFinalScreen();
+
+    }
+
+}
+
+/* MENSAJES */
+
+function createMessage(text){
+
+    const msg =
+    document.createElement("div");
+
+    msg.classList.add("message");
+
+    msg.innerText = text;
+
+    /* POSICIONES MÁS CAÓTICAS */
+
+    const x =
+    Math.random() *
+    (window.innerWidth - 300);
+
+    const y =
+    Math.random() *
+    (window.innerHeight - 120);
+
+    msg.style.left = x + "px";
+    msg.style.top = y + "px";
+
+    /* ROTACIÓN RANDOM */
+
+    const rotate =
+    (Math.random() * 12) - 6;
+
+    msg.style.transform =
+    `rotate(${rotate}deg)`;
+
+    /* TAMAÑO RANDOM */
+
+    const sizes = [
+
+        "0.9rem",
+        "1rem",
+        "1.2rem",
+        "1.5rem"
+
+    ];
+
+    msg.style.fontSize =
+    sizes[
+        Math.floor(Math.random()*sizes.length)
+    ];
+
+    messages.appendChild(msg);
+
+    /* EFECTO ENTRADA */
+
+    setTimeout(()=>{
+
+        msg.style.opacity = "1";
+
+        msg.style.transform +=
+        " scale(1.05)";
+
+    },50);
+
+    /* ELIMINAR */
+
+    setTimeout(() => {
+
+        msg.style.opacity = "0";
+
+        msg.style.transform +=
+        " scale(0.7)";
+
+        setTimeout(()=>{
+
+            msg.remove();
+
+        },500);
+
+    }, 3500);
+
+}
+
+/* RANDOM */
+
+function randomMessages(){
+
+    const texts = [
+
+        "NO HAY SILENCIO",
+        "SIGUE MIRANDO",
+        "ERES OBSERVADO",
+        "LA RED TE NECESITA",
+        "REALIDAD ALTERADA",
+        "CONECTADO",
+        "NO CIERRES LA PÁGINA"
+
+    ];
+
+    setInterval(() => {
+
+        createMessage(
+
+            texts[
+                Math.floor(Math.random()*texts.length)
+            ]
+
+        );
+
+    }, 2500);
+
+}
+
+/* POPUPS */
+
+function createPopup(){
+
+    const popup =
+    document.createElement("div");
+
+    popup.classList.add("popup");
+
+    popup.innerHTML = `
+
+        <h3>SISTEMA</h3>
+
+        <p>
+            ESCANEO NEURONAL COMPLETADO
+        </p>
+
+    `;
+
+    popup.style.left =
+    (25 + Math.random()*50) + "%";
+
+    popup.style.top =
+    (20 + Math.random()*40) + "%";
+
+    document.body.appendChild(popup);
+
+}
+
+/* MÁS IMÁGENES */
+
+function spawnExtraImages(){
+
+    const gallery =
+    document.getElementById("hyper-gallery");
+
+    const extra =
+    document.createElement("img");
+
+    const imgs = [
+
+        "https://media.tenor.com/KtU4lq6w0hQAAAAC/eye-glitch.gif",
+
+        "https://media.tenor.com/LrM7f0x6G6UAAAAC/matrix-code.gif",
+
+        "https://media.tenor.com/XM9H9P0J4vAAAAAC/weird-rabbit.gif"
+
+    ];
+
+    extra.src =
+    imgs[Math.floor(Math.random()*imgs.length)];
+
+    extra.classList.add("hyper-img");
+
+    extra.style.left =
+    Math.random()*80 + "%";
+
+    extra.style.top =
+    Math.random()*80 + "%";
+
+    gallery.appendChild(extra);
+
+}
+
+/* CAOS */
+
+function massiveChaos(){
+
+    createMessage(
+    "ERES PARTE DEL SISTEMA");
+
+    createMessage(
+    "TU CONSCIENCIA FUE DIGITALIZADA");
+
+    createMessage(
+    "NO HAY AFUERA");
+
+    const flash =
+    document.getElementById("flash");
+
+    flash.style.opacity = "0.25";
+
+    setTimeout(() => {
+
+        flash.style.opacity = "0";
+
+    }, 150);
+
+}
+
+/* FINAL */
+
+function showFinalScreen(){
+
+    /* APAGAR TODO */
+
+    document.getElementById("menu").style.display = "none";
+
+    document.getElementById("video-zone").style.display = "none";
+
+    document.getElementById("camera-feed").style.display = "none";
+
+    document.getElementById("messages").style.display = "none";
+
+    document.getElementById("hyper-gallery").style.display = "none";
+
+    document.querySelectorAll(".popup").forEach(popup => {
+
+        popup.remove();
+
+    });
+
+    document.body.classList.remove("shake");
+
+    /* EFECTO FLASH */
+
+    const flash =
+    document.getElementById("flash");
+
+    flash.style.transition = "1s";
+
+    flash.style.opacity = "1";
+
+    setTimeout(()=>{
+
+        flash.style.opacity = "0";
+
+    },700);
+
+    /* OSCURECER MATRIX */
+
+    document.getElementById("matrix")
+    .style.opacity = "0.08";
+
+    document.getElementById("background-video")
+    .style.opacity = "0";
+
+    /* MOSTRAR FINAL */
+
+    setTimeout(()=>{
+
+        document.getElementById("owned-screen")
+        .style.display = "flex";
+
+    },1000);
+
+}
+
+setInterval(drawMatrix,33);
+
+</script>
+
+</body>
+</html>
